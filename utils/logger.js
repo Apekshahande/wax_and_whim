@@ -39,8 +39,8 @@ const logger = winston.createLogger({
   ],
 });
 
-// Add file transports in production
-if (process.env.NODE_ENV === 'production') {
+// Add file transports in production (skip on Vercel/serverless)
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
   const logsDir = path.join(__dirname, '../logs');
 
   // Error logs
